@@ -7,7 +7,7 @@ import { EASE_PREMIUM, FadeUp, SectionBadge } from './MotionPrimitives';
 const LOGIN_URL = 'https://app.swostro.com/login';
 const VAT_RATE = 1.13;
 
-export default function PricingSection({ onComparePlans, onAccounting }) {
+export default function PricingSection({ onComparePlans }) {
   const [includeVat, setIncludeVat] = useState(false);
 
   const calc = (amount) => Math.round(includeVat ? amount * VAT_RATE : amount);
@@ -162,13 +162,14 @@ export default function PricingSection({ onComparePlans, onAccounting }) {
         <div className="mt-7 flex flex-col items-center justify-between gap-3 text-center text-xs text-ink-muted sm:flex-row sm:text-sm">
           <p>
             Prices plus 13% VAT. Only need Accounting?{' '}
-            <button
-              type="button"
-              onClick={onAccounting}
+            <a
+              href="https://app.swostro.com/signup"
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-teal underline underline-offset-4 transition hover:text-teal-dark"
             >
               Sign up for Accounting
-            </button>
+            </a>
           </p>
 
           <button
