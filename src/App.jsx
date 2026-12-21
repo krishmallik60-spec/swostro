@@ -108,15 +108,15 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.24, ease: EASE_PREMIUM }}
             >
-              <HeroSection onFreeTrial={handleFreeTrial} />
+              <HeroSection
+                onFreeTrial={handleFreeTrial}
+                onViewPricing={() => handleNavigate('pricing')}
+              />
               <FeaturesSection />
               <QrOrderingSection onPlaceQrOrder={handleNewOrder} />
               <HowItWorksSection />
               <PricingSection
                 onComparePlans={() => handleNavigate('pricing')}
-                onAccounting={() =>
-                  handleSelectPlan("Hi Swostro team, I'd like to sign up for Accounting.")
-                }
               />
               <TutorialsSection />
               <FaqSection />
