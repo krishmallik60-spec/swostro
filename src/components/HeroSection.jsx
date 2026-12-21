@@ -5,7 +5,7 @@ import { EASE_PREMIUM } from './MotionPrimitives';
 
 const DEMO_URL = 'https://app.swostro.com/login';
 
-export default function HeroSection({ onFreeTrial }) {
+export default function HeroSection({ onFreeTrial, onViewPricing }) {
   return (
     <section
       id="home"
@@ -78,7 +78,14 @@ export default function HeroSection({ onFreeTrial }) {
               </span>
               Watch tutorials
             </a>
-            <a href="#pricing" className="font-medium transition hover:text-teal">
+            <a
+              href="#/pricing"
+              onClick={(event) => {
+                event.preventDefault();
+                onViewPricing();
+              }}
+              className="font-medium transition hover:text-teal"
+            >
               View pricing →
             </a>
           </motion.div>
