@@ -145,13 +145,14 @@ export default function PricingPage({ onSelectPlan, onGoHome }) {
           <p>Prices plus 13% VAT.</p>
           <p>
             Only need Accounting?{' '}
-            <button
-              type="button"
-              onClick={() => onSelectPlan("Hi Swostro team, I'd like to sign up for Accounting.")}
+            <a
+              href="https://app.swostro.com/signup"
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-teal underline underline-offset-4"
             >
               Sign up for Accounting
-            </button>
+            </a>
           </p>
         </div>
 
