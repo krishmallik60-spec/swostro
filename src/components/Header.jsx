@@ -73,13 +73,72 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
 
   return (
     <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden px-8 pt-4 lg:block xl:px-12">
+        <div
+          className={`pointer-events-auto mx-auto grid h-[68px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-5 rounded-2xl border px-5 transition-all duration-300 xl:px-7 ${
+            scrolled
+              ? 'border-[#D9E6E4] bg-white/95 shadow-[0_12px_36px_-18px_rgba(15,45,48,0.28)] backdrop-blur-xl'
+              : 'border-[#DCE9E7] bg-white/85 shadow-[0_8px_28px_-20px_rgba(15,45,48,0.25)] backdrop-blur-xl'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={go('home', '#home')}
+            aria-label="Swostro home"
+            className="w-fit rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal"
+          >
+            <SwostroWordmark className="h-9 xl:h-10" />
+          </button>
+
+          <nav aria-label="Desktop navigation" className="flex items-center gap-1 rounded-xl bg-[#F1F6F5] p-1.5">
+            {DESKTOP_NAV.map((link) => {
+              const active = link.href === '#pricing' && currentPage === 'pricing';
+              return (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={active ? go('pricing') : go(link.page, link.href)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`rounded-lg px-4 py-2 text-[13.5px] font-semibold transition-colors xl:px-5 ${
+                    active
+                      ? 'bg-white text-teal shadow-sm'
+                      : 'text-[#42575C] hover:bg-white hover:text-teal'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center justify-end gap-3 xl:gap-5">
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap text-[13.5px] font-semibold text-ink-muted transition hover:text-teal"
+            >
+              Live Demo
+            </a>
+            <span aria-hidden="true" className="h-6 w-px bg-[#DCE7E5]" />
+            <button
+              type="button"
+              onClick={handleTrial}
+              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-xl bg-teal px-5 py-3 text-[13.5px] font-semibold text-white shadow-[0_5px_12px_-6px_rgba(21,89,109,0.55)] transition hover:bg-teal-dark"
+            >
+              Start Free Trial
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+          </div>
+        </div>
+      </header>
       {/*
         DESKTOP (lg+): Full-width docked frosted-glass bar aligned to the exact max-w-7xl hero grid.
                        Brand + links grouped cleanly on the left; crisp Demo + Free Trial pill on the right.
         MOBILE (< lg): Seamlessly blended at top (scroll=0), morphs to a glassy floating pill on scroll.
       */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 lg:px-0 lg:pt-0 lg:backdrop-blur-xl ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 lg:hidden lg:px-0 lg:pt-0 lg:backdrop-blur-xl ${
           scrolled
             ? 'px-3 pt-2.5 sm:px-6 lg:border-b lg:border-[#DCE8E6] lg:bg-white/82 lg:shadow-[0_8px_28px_-20px_rgba(15,29,34,0.22)]'
             : 'px-1 pt-0 sm:px-4 lg:border-b lg:border-transparent lg:bg-white/35'
