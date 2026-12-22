@@ -99,6 +99,8 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
       className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
         <FadeUp className="max-w-xl">
           <SectionBadge>QR Ordering</SectionBadge>
           <h2 className="mt-3 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.15rem]">
@@ -110,6 +112,7 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
         </FadeUp>
 
         <FadeUp delay={0.04} className="mt-7 grid gap-2 sm:grid-cols-3 sm:gap-3">
+        <FadeUp delay={0.04} className="mt-6 grid gap-2.5">
           {[
             { id: 'scan', title: 'Scan the code', detail: 'Open the table menu' },
             { id: 'menu', title: 'Choose dishes', detail: 'Build and place an order' },
@@ -144,6 +147,9 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
 
         <div className="mt-5">
           <FadeUp>
+          </div>
+
+          <FadeUp className="min-w-0 lg:col-span-8">
             <div className="glass-strong flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-4 sm:p-6">
               {/* Top Table Selector Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-4">
