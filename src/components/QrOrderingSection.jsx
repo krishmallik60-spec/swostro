@@ -111,7 +111,6 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
           </p>
         </FadeUp>
 
-        <FadeUp delay={0.04} className="mt-7 grid gap-2 sm:grid-cols-3 sm:gap-3">
         <FadeUp delay={0.04} className="mt-6 grid gap-2.5">
           {[
             { id: 'scan', title: 'Scan the code', detail: 'Open the table menu' },
@@ -145,8 +144,6 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
           ))}
         </FadeUp>
 
-        <div className="mt-5">
-          <FadeUp>
           </div>
 
           <FadeUp className="min-w-0 lg:col-span-8">
@@ -449,7 +446,6 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
               </div>
             </div>
           </FadeUp>
-
         </div>
       </div>
     </section>
