@@ -99,51 +99,51 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
       className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        {/* Clean Header + Interactive Step Switcher */}
-        <FadeUp className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <SectionBadge>QR Ordering</SectionBadge>
-            <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.3rem]">
-              Try table QR ordering live
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-              Pick a table, scan the stand, customize dishes, and watch the ticket update in real time.
-            </p>
-          </div>
-
-          {/* Interactive Step Pills — lets users jump directly */}
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto rounded-full border border-mint-deep/80 bg-white p-1 shadow-xs self-start lg:self-auto">
-            {[
-              { id: 'scan', label: '1. Scan', idx: 0 },
-              { id: 'menu', label: '2. Menu', idx: 1 },
-              { id: 'ticket', label: '3. Live Status', idx: 2 },
-            ].map((s) => {
-              const isAct = activeStageIndex === s.idx;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => {
-                    if (s.id === 'ticket' && !lastOrder) handlePlaceOrder();
-                    else setStep(s.id);
-                  }}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    isAct
-                      ? 'bg-teal text-white shadow-xs'
-                      : 'text-ink-muted hover:text-teal'
-                  }`}
-                >
-                  {s.label}
-                </button>
-              );
-            })}
-          </div>
+        <FadeUp className="max-w-xl">
+          <SectionBadge>QR Ordering</SectionBadge>
+          <h2 className="mt-3 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.15rem]">
+            From table to kitchen
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+            Explore how guests order from their table and follow the ticket into the kitchen.
+          </p>
         </FadeUp>
 
-        {/* Main Interactive Stage */}
-        <div className="mt-8 grid items-stretch gap-5 lg:mt-10 lg:grid-cols-12">
-          {/* LEFT: Table Selector + Interactive Guest Flow (Front-and-center on mobile!) */}
-          <FadeUp className="order-1 lg:order-2 lg:col-span-7">
+        <FadeUp delay={0.04} className="mt-7 grid gap-2 sm:grid-cols-3 sm:gap-3">
+          {[
+            { id: 'scan', title: 'Scan the code', detail: 'Open the table menu' },
+            { id: 'menu', title: 'Choose dishes', detail: 'Build and place an order' },
+            { id: 'ticket', title: 'Track the ticket', detail: 'Follow kitchen progress' },
+          ].map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={activeStageIndex === index}
+              onClick={() => {
+                if (item.id === 'ticket' && !lastOrder) handlePlaceOrder();
+                else setStep(item.id);
+              }}
+              className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
+                activeStageIndex === index
+                  ? 'border-teal bg-mint-soft'
+                  : 'border-line bg-white hover:border-teal/40'
+              }`}
+            >
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ${
+                activeStageIndex === index ? 'bg-teal text-white' : 'bg-[#EDF5F3] text-teal'
+              }`}>
+                0{index + 1}
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                <span className="mt-0.5 block text-xs text-ink-muted">{item.detail}</span>
+              </span>
+            </button>
+          ))}
+        </FadeUp>
+
+        <div className="mt-5">
+          <FadeUp>
             <div className="glass-strong flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-4 sm:p-6">
               {/* Top Table Selector Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-4">
@@ -277,11 +277,6 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
                               }`}
                             >
                               <div className="flex items-center gap-3 sm:block">
-                                <img
-                                  src={item.image}
-                                  alt={item.name}
-                                  className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-24 sm:w-full"
-                                />
                                 <div className="min-w-0 flex-1 sm:mt-2.5">
                                   <p className="truncate text-sm font-bold text-ink sm:text-xs">
                                     {item.name}
@@ -449,30 +444,6 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
             </div>
           </FadeUp>
 
-          {/* RIGHT (left on desktop): Warm Atmospheric Table Photo Card */}
-          <FadeUp delay={0.06} className="order-2 lg:order-1 lg:col-span-5">
-            <div className="relative h-full min-h-[260px] overflow-hidden rounded-[26px] border border-line bg-mint sm:min-h-[340px]">
-              <img
-                src="/images/qr-table.jpg"
-                alt="Minimalist QR stand on a sunlit restaurant table beside steamed momos"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08222B]/75 via-[#08222B]/15 to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-                <div className="text-white">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/75">
-                    {table.zone}
-                  </p>
-                  <p className="mt-0.5 font-display text-lg font-bold leading-tight">
-                    {table.label} QR Stand
-                  </p>
-                </div>
-                <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-md">
-                  <QrCodeSvg className="h-12 w-12" />
-                </div>
-              </div>
-            </div>
-          </FadeUp>
         </div>
       </div>
     </section>
