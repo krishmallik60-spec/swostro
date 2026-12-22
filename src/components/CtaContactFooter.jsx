@@ -201,45 +201,6 @@ export default function CtaContactFooter({
         </div>
       </section>
 
-      {/* Full-Width Deep-Teal CTA */}
-      <section className="bg-white px-4 py-12 sm:px-6 lg:px-10">
-        <FadeUp>
-          <div className="glass-teal relative mx-auto max-w-[1400px] overflow-hidden rounded-[30px] px-6 py-12 text-white sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between lg:gap-10">
-            {[220, 360, 500].map((s) => (
-              <span
-                key={s}
-                className="pointer-events-none absolute -right-20 -top-20 rounded-full border border-white/10"
-                style={{ width: s, height: s }}
-              />
-            ))}
-            <div className="relative max-w-xl">
-              <SectionBadge light>Start Today</SectionBadge>
-              <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-5xl">
-                Ready to run your restaurant smarter?
-              </h2>
-            </div>
-            <div className="relative mt-7 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
-              <button
-                type="button"
-                onClick={onFreeTrial}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-teal transition hover:bg-mint"
-              >
-                Start Free Trial
-                <ArrowRightIcon className="h-4 w-4" />
-              </button>
-              <a
-                href="https://app.swostro.com/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-white/35 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                Try Live Demo
-              </a>
-            </div>
-          </div>
-        </FadeUp>
-      </section>
-
       {/* Full-Width Contact Workspace */}
       <section id="contact" className="bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10">
