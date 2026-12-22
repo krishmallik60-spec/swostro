@@ -9,7 +9,7 @@ export default function HeroSection({ onFreeTrial, onViewPricing }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#FFFFFF_0%,#F6FAFC_48%,#EAF6F5_100%)] pb-12 pt-24 sm:pb-14 sm:pt-28 lg:pb-0 lg:pt-[84px]"
+      className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#FFFFFF_0%,#F6FAFC_48%,#EAF6F5_100%)] pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-0 lg:pt-[84px]"
     >
       {/* Subtle matching right-side mint atmosphere behind the blended image */}
       <div
@@ -19,12 +19,12 @@ export default function HeroSection({ onFreeTrial, onViewPricing }) {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:min-h-[600px] lg:grid-cols-12 lg:items-center lg:gap-6 lg:px-8">
         {/* LEFT — Clean Editorial Copy */}
-        <div className="relative z-10 lg:col-span-5 lg:py-20">
+        <div className="relative z-10 lg:-top-12 lg:col-span-5 lg:py-20">
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_PREMIUM }}
-            className="font-display text-[2.15rem] font-extrabold leading-[1.09] tracking-[-0.036em] text-ink sm:text-[2.8rem] lg:text-[3.3rem]"
+            className="font-display text-[1.75rem] font-bold leading-[1.18] tracking-[-0.035em] text-ink sm:text-[2.125rem] lg:text-[2.65rem]"
           >
             Run your restaurant with quiet clarity.
           </motion.h1>
