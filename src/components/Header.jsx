@@ -73,12 +73,12 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden px-8 pt-4 lg:block xl:px-12">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden px-6 pt-3.5 lg:block xl:px-10">
         <div
-          className={`pointer-events-auto mx-auto grid h-[68px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-5 rounded-2xl border px-5 transition-all duration-300 xl:px-7 ${
+          className={`pointer-events-auto mx-auto grid h-[54px] max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-full border px-4 transition-all duration-300 xl:px-5 ${
             scrolled
-              ? 'border-[#D9E6E4] bg-white/95 shadow-[0_12px_36px_-18px_rgba(15,45,48,0.28)] backdrop-blur-xl'
-              : 'border-[#DCE9E7] bg-white/85 shadow-[0_8px_28px_-20px_rgba(15,45,48,0.25)] backdrop-blur-xl'
+              ? 'border-[#D9E6E4] bg-white shadow-[0_12px_36px_-18px_rgba(15,45,48,0.28)]'
+              : 'border-white/80 bg-white/95 shadow-[0_10px_30px_-16px_rgba(15,45,48,0.25)] backdrop-blur-md'
           }`}
         >
           <button
@@ -87,10 +87,10 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
             aria-label="Swostro home"
             className="w-fit rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal"
           >
-            <SwostroWordmark className="h-9 xl:h-10" />
+            <SwostroWordmark className="h-7 xl:h-8" />
           </button>
 
-          <nav aria-label="Desktop navigation" className="flex items-center gap-1 rounded-xl bg-[#F1F6F5] p-1.5">
+          <nav aria-label="Desktop navigation" className="flex items-center gap-0.5">
             {DESKTOP_NAV.map((link) => {
               const active = link.href === '#pricing' && currentPage === 'pricing';
               return (
@@ -99,10 +99,10 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
                   type="button"
                   onClick={active ? go('pricing') : go(link.page, link.href)}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-lg px-4 py-2 text-[13.5px] font-semibold transition-colors xl:px-5 ${
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
                     active
-                      ? 'bg-white text-teal shadow-sm'
-                      : 'text-[#42575C] hover:bg-white hover:text-teal'
+                      ? 'bg-[#E9F5F3] text-teal'
+                      : 'text-[#32484E] hover:bg-[#F2F7F6] hover:text-teal'
                   }`}
                 >
                   {link.label}
@@ -111,23 +111,22 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
             })}
           </nav>
 
-          <div className="flex items-center justify-end gap-3 xl:gap-5">
+          <div className="flex items-center justify-end gap-3.5 xl:gap-4">
             <a
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap text-[13.5px] font-semibold text-ink-muted transition hover:text-teal"
+              className="whitespace-nowrap text-[13px] font-semibold text-[#32484E] transition hover:text-teal"
             >
               Live Demo
             </a>
-            <span aria-hidden="true" className="h-6 w-px bg-[#DCE7E5]" />
             <button
               type="button"
               onClick={handleTrial}
-              className="group inline-flex items-center gap-3 whitespace-nowrap rounded-xl bg-teal px-5 py-3 text-[13.5px] font-semibold text-white shadow-[0_5px_12px_-6px_rgba(21,89,109,0.55)] transition hover:bg-teal-dark"
+              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-teal px-4 py-2 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(21,89,109,0.5)] transition hover:bg-teal-dark"
             >
               Start Free Trial
-              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
         </div>
@@ -138,17 +137,15 @@ export default function Header({ currentPage, onNavigate, onFreeTrial }) {
         MOBILE (< lg): Seamlessly blended at top (scroll=0), morphs to a glassy floating pill on scroll.
       */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 lg:hidden lg:px-0 lg:pt-0 lg:backdrop-blur-xl ${
-          scrolled
-            ? 'px-3 pt-2.5 sm:px-6 lg:border-b lg:border-[#DCE8E6] lg:bg-white/82 lg:shadow-[0_8px_28px_-20px_rgba(15,29,34,0.22)]'
-            : 'px-1 pt-0 sm:px-4 lg:border-b lg:border-transparent lg:bg-white/35'
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 lg:hidden ${
+          scrolled ? 'px-3 pt-2.5 sm:px-6' : 'px-3 pt-2.5 sm:px-4'
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-300 lg:h-[72px] lg:max-w-7xl lg:rounded-none lg:border-0 lg:bg-transparent lg:px-8 lg:shadow-none lg:backdrop-blur-none ${
+          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
             scrolled
               ? 'glass-strong h-[54px] rounded-full px-3 sm:h-[58px]'
-              : 'h-[60px] rounded-none border border-transparent bg-transparent px-4 shadow-none'
+              : 'glass-strong h-[56px] rounded-full px-3.5 sm:h-[60px]'
           }`}
         >
           {/* Left Group: Brand + Vertical Divider + Nav Links (balanced, zero dead center void) */}
