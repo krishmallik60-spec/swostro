@@ -1,11 +1,11 @@
+import DemoContactLink from './DemoContactLink';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRightIcon, PlayIcon } from './SwostroSvgs';
 import { EASE_PREMIUM } from './MotionPrimitives';
 
-const DEMO_URL = 'https://app.swostro.com/login';
 
-export default function HeroSection({ onFreeTrial, onViewPricing }) {
+export default function HeroSection({ onViewPricing }) {
   return (
     <section
       id="home"
@@ -45,22 +45,17 @@ export default function HeroSection({ onFreeTrial, onViewPricing }) {
             transition={{ duration: 0.45, delay: 0.14, ease: EASE_PREMIUM }}
             className="mt-7 flex flex-wrap items-center gap-3"
           >
-            <button
-              type="button"
-              onClick={onFreeTrial}
+            <a href="https://app.swostro.com/signup"
               className="group inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(21,89,109,0.55)] transition hover:-translate-y-0.5 hover:bg-teal-dark"
             >
               Start Free Trial
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </button>
-            <a
-              href={DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            </a>
+            <DemoContactLink
               className="glass inline-flex items-center rounded-full px-6 py-3 text-[13.5px] font-semibold text-ink transition hover:-translate-y-0.5 hover:border-teal/40 hover:text-teal"
             >
               Try Live Demo
-            </a>
+            </DemoContactLink>
           </motion.div>
 
           <motion.div

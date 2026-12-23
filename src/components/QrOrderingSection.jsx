@@ -101,52 +101,53 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-        <FadeUp className="max-w-xl">
-          <SectionBadge>QR Ordering</SectionBadge>
-          <h2 className="mt-3 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.15rem]">
-            From table to kitchen
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Explore how guests order from their table and follow the ticket into the kitchen.
-          </p>
-        </FadeUp>
+          <FadeUp className="max-w-xl">
+            <SectionBadge>QR Ordering</SectionBadge>
+            <h2 className="mt-3 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.15rem]">
+              From table to kitchen
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Explore how guests order from their table and follow the ticket into the kitchen.
+            </p>
+          </FadeUp>
 
-        <FadeUp delay={0.04} className="mt-6 grid gap-2.5">
-          {[
-            { id: 'scan', title: 'Scan the code', detail: 'Open the table menu' },
-            { id: 'menu', title: 'Choose dishes', detail: 'Build and place an order' },
-            { id: 'ticket', title: 'Track the ticket', detail: 'Follow kitchen progress' },
-          ].map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={activeStageIndex === index}
-              onClick={() => {
-                if (item.id === 'ticket' && !lastOrder) handlePlaceOrder();
-                else setStep(item.id);
-              }}
-              className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
-                activeStageIndex === index
-                  ? 'border-teal bg-mint-soft'
-                  : 'border-line bg-white hover:border-teal/40'
-              }`}
-            >
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                activeStageIndex === index ? 'bg-teal text-white' : 'bg-[#EDF5F3] text-teal'
-              }`}>
-                0{index + 1}
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">{item.title}</span>
-                <span className="mt-0.5 block text-xs text-ink-muted">{item.detail}</span>
-              </span>
-            </button>
-          ))}
-        </FadeUp>
+          <FadeUp delay={0.04} className="mt-6 grid gap-2.5">
+            {[
+              { id: 'scan', title: 'Scan the code', detail: 'Open the table menu' },
+              { id: 'menu', title: 'Choose dishes', detail: 'Build and place an order' },
+              { id: 'ticket', title: 'Track the ticket', detail: 'Follow kitchen progress' },
+            ].map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={activeStageIndex === index}
+                onClick={() => {
+                  if (item.id === 'ticket' && !lastOrder) handlePlaceOrder();
+                  else setStep(item.id);
+                }}
+                className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
+                  activeStageIndex === index
+                    ? 'border-teal bg-mint-soft'
+                    : 'border-line bg-white hover:border-teal/40'
+                }`}
+              >
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ${
+                  activeStageIndex === index ? 'bg-teal text-white' : 'bg-[#EDF5F3] text-teal'
+                }`}>
+                  0{index + 1}
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">{item.detail}</span>
+                </span>
+              </button>
+            ))}
+          </FadeUp>
 
           </div>
 
-          <FadeUp className="min-w-0 lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
+            <FadeUp className="h-full">
             <div className="glass-strong flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-4 sm:p-6">
               {/* Top Table Selector Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-4">
@@ -445,7 +446,8 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
                 </AnimatePresence>
               </div>
             </div>
-          </FadeUp>
+            </FadeUp>
+          </div>
         </div>
       </div>
     </section>

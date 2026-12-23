@@ -1,3 +1,4 @@
+import DemoContactLink from './DemoContactLink';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -124,7 +125,7 @@ export default function PricingPage({ onSelectPlan, onGoHome }) {
                 </div>
 
                 <a
-                  href="https://app.swostro.com/login"
+                  href="https://app.swostro.com/signup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold transition ${
@@ -236,21 +237,16 @@ export default function PricingPage({ onSelectPlan, onGoHome }) {
             Not sure which plan fits?
           </h2>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href="https://app.swostro.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
+            <DemoContactLink
               className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-teal hover:bg-mint"
             >
               Try Live Demo
-            </a>
-            <button
-              type="button"
-              onClick={() => onSelectPlan("Hi Swostro team, I'd like to start a free trial and pick the right plan.")}
+            </DemoContactLink>
+            <a href="https://app.swostro.com/signup"
               className="rounded-full border border-white/35 px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
             >
               Start Free Trial
-            </button>
+            </a>
           </div>
         </FadeUp>
       </section>

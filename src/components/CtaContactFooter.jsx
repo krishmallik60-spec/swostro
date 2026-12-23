@@ -1,3 +1,4 @@
+import ContactDetails from './ContactDetails';
 import DemoContactLink from './DemoContactLink';
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -133,7 +134,6 @@ export default function CtaContactFooter({
   prefillMessage,
   onClearPrefill,
   onNavigate,
-  onFreeTrial,
 }) {
   const [form, setForm] = useState({
     name: '',
@@ -218,33 +218,7 @@ export default function CtaContactFooter({
               Send a message and our team will reach out to schedule your personalized demo.
             </p>
 
-            <dl className="mt-8 space-y-3">
-              {[
-                { label: 'Phone', value: '+977 982-6071159', href: 'tel:+9779826071159', icon: 'phone' },
-                { label: 'Alternate phone', value: '+977 9810111093', href: 'tel:+9779810111093', icon: 'phone' },
-                { label: 'Email', value: 'swostroadmin@gmail.com', href: 'mailto:swostroadmin@gmail.com', icon: 'mail' },
-                { label: 'Address', value: 'Kathmandu, Nepal', icon: 'location' },
-              ].map((info) => (
-                <div
-                  key={info.label}
-                  className="flex items-center gap-3.5 rounded-2xl border border-mint-deep/70 bg-[#F7FBFA] p-4"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-teal shadow-xs">
-                    <CustomIcon name={info.icon} className="h-[18px] w-[18px]" />
-                  </span>
-                  <div>
-                    <dt className="text-[11px] font-medium text-ink-muted">{info.label}</dt>
-                    <dd className="text-sm font-semibold text-ink">
-                      {info.href ? (
-                        <a href={info.href} className="transition hover:text-teal hover:underline">
-                          {info.value}
-                        </a>
-                      ) : info.value}
-                    </dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
+            <ContactDetails />
           </FadeUp>
 
           <FadeUp delay={0.06} className="mt-10 lg:col-span-7 lg:mt-0">
@@ -347,14 +321,12 @@ export default function CtaContactFooter({
         style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
         aria-hidden={!showStickyCta}
       >
-        <button
-          type="button"
-          onClick={onFreeTrial}
+        <a href="https://app.swostro.com/signup"
           className="flex w-full items-center justify-center gap-2 rounded-full bg-teal py-3.5 text-sm font-semibold text-white shadow-float"
         >
           Start Free Trial
           <ArrowRightIcon className="h-4 w-4" />
-        </button>
+        </a>
       </motion.div>
     </>
   );

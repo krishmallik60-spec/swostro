@@ -1,3 +1,4 @@
+import { DemoContactProvider } from './components/DemoContactLink';
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { EASE_PREMIUM, ScrollProgressBar } from './components/MotionPrimitives';
@@ -53,15 +54,15 @@ export default function App() {
         const el = document.querySelector(sectionHash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
         else window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 90);
+      }, page === 'pricing' ? 400 : 90);
     } else {
       window.location.hash = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, []);
+  }, [page]);
 
-  const handleFreeTrial = useCallback(() => {
-    setPrefillMessage("Hi Swostro team, I'd like to start a free trial for my restaurant.");
+  const handleDemo = useCallback(() => {
+    setPrefillMessage("Hi Swostro team, I'd like to book a live demo for my restaurant.");
     handleNavigate('home', '#contact');
   }, [handleNavigate]);
 
@@ -90,13 +91,13 @@ export default function App() {
   );
 
   return (
+    <DemoContactProvider onDemo={handleDemo}>
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-ink">
         <ScrollProgressBar />
         <Header
           currentPage={page}
           onNavigate={handleNavigate}
-          onFreeTrial={handleFreeTrial}
         />
 
         <AnimatePresence mode="wait">
@@ -109,7 +110,6 @@ export default function App() {
               transition={{ duration: 0.24, ease: EASE_PREMIUM }}
             >
               <HeroSection
-                onFreeTrial={handleFreeTrial}
                 onViewPricing={() => handleNavigate('pricing')}
               />
               <FeaturesSection />
@@ -124,7 +124,6 @@ export default function App() {
                 prefillMessage={prefillMessage}
                 onClearPrefill={() => setPrefillMessage('')}
                 onNavigate={handleNavigate}
-                onFreeTrial={handleFreeTrial}
               />
             </motion.main>
           ) : (
@@ -160,5 +159,6 @@ export default function App() {
         </AnimatePresence>
       </div>
     </MotionConfig>
+    </DemoContactProvider>
   );
 }

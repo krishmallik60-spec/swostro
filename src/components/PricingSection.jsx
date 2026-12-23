@@ -4,7 +4,7 @@ import { PRICING_PLANS } from '../data/swostroData';
 import { ArrowRightIcon, CheckIcon } from './SwostroSvgs';
 import { EASE_PREMIUM, FadeUp, SectionBadge } from './MotionPrimitives';
 
-const LOGIN_URL = 'https://app.swostro.com/login';
+const SIGNUP_URL = 'https://app.swostro.com/signup';
 const VAT_RATE = 1.13;
 
 export default function PricingSection({ onComparePlans }) {
@@ -139,9 +139,8 @@ export default function PricingSection({ onComparePlans }) {
                   </ul>
                 </div>
 
-                {/* Choosing any plan opens https://app.swostro.com/login */}
-                <a
-                  href={LOGIN_URL}
+                                <a
+                  href={SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-[13.5px] font-semibold transition active:scale-[0.98] ${

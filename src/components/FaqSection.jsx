@@ -1,3 +1,4 @@
+import DemoContactLink from './DemoContactLink';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FAQS } from '../data/swostroData';
@@ -26,15 +27,12 @@ export default function FaqSection() {
             <p className="mt-1 text-xs leading-relaxed text-white/75">
               Book a guided walkthrough with our team using your own menu items.
             </p>
-            <a
-              href="https://app.swostro.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
+            <DemoContactLink
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-teal transition hover:bg-mint"
             >
               Try Live Demo
               <ArrowRightIcon className="h-3.5 w-3.5" />
-            </a>
+            </DemoContactLink>
           </div>
         </FadeUp>
 
