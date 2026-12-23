@@ -25,6 +25,7 @@ const FOOTER_COLS = [
     links: [
       { label: 'FAQ', page: 'home', href: '#faqs' },
       { label: 'Free Trial', page: 'home', href: '#contact' },
+      { label: 'Free Trial', external: true, href: 'https://app.swostro.com/signup' },
     ],
   },
 ];
@@ -217,6 +218,9 @@ export default function CtaContactFooter({
               {[
                 { label: 'Phone', value: '+977-01-XXXXXXX', icon: 'phone' },
                 { label: 'Email', value: 'hello@swostro.com', icon: 'mail' },
+                { label: 'Phone', value: '+977 982-6071159', href: 'tel:+9779826071159', icon: 'phone' },
+                { label: 'Alternate phone', value: '+977 9810111093', href: 'tel:+9779810111093', icon: 'phone' },
+                { label: 'Email', value: 'swostroadmin@gmail.com', href: 'mailto:swostroadmin@gmail.com', icon: 'mail' },
                 { label: 'Address', value: 'Kathmandu, Nepal', icon: 'location' },
               ].map((info) => (
                 <div
@@ -229,6 +233,13 @@ export default function CtaContactFooter({
                   <div>
                     <dt className="text-[11px] font-medium text-ink-muted">{info.label}</dt>
                     <dd className="text-sm font-semibold text-ink">{info.value}</dd>
+                    <dd className="text-sm font-semibold text-ink">
+                      {info.href ? (
+                        <a href={info.href} className="transition hover:text-teal hover:underline">
+                          {info.value}
+                        </a>
+                      ) : info.value}
+                    </dd>
                   </div>
                 </div>
               ))}
