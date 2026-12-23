@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CustomIcon, QrCodeSvg } from './SwostroSvgs';
-import { AnimatedCounter, EASE_PREMIUM, FadeUp, SectionBadge } from './MotionPrimitives';
+import { EASE_PREMIUM, FadeUp, SectionBadge } from './MotionPrimitives';
 
 const STEPS = [
   {
@@ -83,30 +83,19 @@ const STEPS = [
 
 export default function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="band-mint border-b border-line py-14 sm:py-16 lg:py-20">
+    <section id="how-it-works" className="band-mint border-b border-line site-section">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <FadeUp className="flex flex-col justify-between gap-6 border-b border-mint-deep pb-8 lg:flex-row lg:items-end">
           <div>
             <SectionBadge>How It Works</SectionBadge>
-            <h2 className="mt-3 font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-ink sm:text-[2.7rem]">
+            <h2 className="section-title mt-3">
               Up and running in four steps
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            {[
-              { value: 500, suffix: '+', decimals: 0, label: 'Restaurants' },
-              { value: 10, suffix: 'K+', decimals: 0, label: 'Orders' },
-              { value: 99.9, suffix: '%', decimals: 1, label: 'Uptime' },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-2xl font-extrabold text-teal sm:text-3xl">
-                  <AnimatedCounter value={s.value} decimals={s.decimals} suffix={s.suffix} />
-                </p>
-                <p className="text-[11px] font-medium text-ink-muted">{s.label}</p>
-              </div>
-            ))}
-          </div>
+          <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
+            Set up your workspace, connect your tables, and start managing orders.
+          </p>
         </FadeUp>
 
         {/* Full-Width 4-Column Horizontal Step Grid */}
@@ -118,7 +107,7 @@ export default function HowItWorksSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.4, delay: i * 0.05, ease: EASE_PREMIUM }}
-              className="glass-strong flex flex-col justify-between rounded-[24px] p-5 transition hover:-translate-y-0.5 hover:shadow-card"
+              className="ui-surface flex flex-col justify-between p-5 transition hover:-translate-y-0.5 hover:shadow-card"
             >
               <div>
                 <div className="flex items-center justify-between">

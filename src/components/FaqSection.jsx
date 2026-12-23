@@ -9,12 +9,12 @@ export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="faqs" className="band-mint border-b border-line py-14 sm:py-16 lg:py-20">
+    <section id="faqs" className="band-mint border-b border-line site-section">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10">
         {/* Left Anchor Column (4 cols) */}
         <FadeUp className="lg:col-span-4 lg:sticky lg:top-24">
           <SectionBadge>FAQ</SectionBadge>
-          <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-ink sm:text-[2.6rem]">
+          <h2 className="section-title mt-3">
             Frequently asked questions
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -22,15 +22,15 @@ export default function FaqSection() {
             Nepali delivery sync.
           </p>
 
-          <div className="glass-teal mt-7 rounded-2xl p-6 text-white">
+          <div className="mt-7 rounded-2xl border border-[#cce0dc] bg-white p-5 text-ink">
             <p className="font-display text-base font-bold">Need a closer look?</p>
-            <p className="mt-1 text-xs leading-relaxed text-white/75">
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
               Book a guided walkthrough with our team using your own menu items.
             </p>
             <DemoContactLink
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-teal transition hover:bg-mint"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-teal px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-mint"
             >
-              Try Live Demo
+              Book a Demo
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </DemoContactLink>
           </div>

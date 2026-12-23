@@ -26,7 +26,7 @@ export function SectionBadge({ children, light = false }) {
       className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${
         light
           ? 'border border-white/25 bg-white/10 text-white/90 backdrop-blur-md'
-          : 'border border-mint-deep/80 bg-mint text-teal'
+          : 'border border-[#d4e5e0] bg-[#eef6f3] text-teal'
       }`}
     >
       {children}

@@ -96,14 +96,14 @@ export default function QrOrderingSection({ onPlaceQrOrder }) {
   return (
     <section
       id="qr-ordering"
-      className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white py-14 sm:py-16 lg:py-20"
+      className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white site-section"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
           <FadeUp className="max-w-xl">
             <SectionBadge>QR Ordering</SectionBadge>
-            <h2 className="mt-3 font-display text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.15rem]">
+            <h2 className="section-title mt-3">
               From table to kitchen
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">

@@ -101,13 +101,9 @@ export function RedesignedFooter({ onNavigate, waveBg = '#FFFFFF' }) {
 
           <div className="flex flex-col items-center justify-between gap-3 pt-6 text-xs font-medium sm:flex-row">
             <p>© {new Date().getFullYear()} Swostro. All rights reserved.</p>
-            <p className="flex gap-5">
-              {['Facebook', 'Instagram', 'LinkedIn'].map((s) => (
-                <a key={s} href="#" className="py-2 transition hover:text-white">
-                  {s}
-                </a>
-              ))}
-            </p>
+            <a href="mailto:swostroadmin@gmail.com" className="py-2 transition hover:text-white">
+              Contact support
+            </a>
           </div>
         </div>
       </div>
@@ -165,19 +161,23 @@ export default function CtaContactFooter({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const subject = encodeURIComponent('Swostro walkthrough request');
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nRestaurant: ${form.restaurant}\nEmail: ${form.email}\nPhone: ${form.phone}\n\n${form.message}`
+    );
+    window.location.href = `mailto:swostroadmin@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
-    setForm({ name: '', restaurant: '', email: '', phone: '', message: '' });
   };
 
   return (
     <>
       {/* About Us — Full-Width Statement + 3-Col Pillar Grid */}
-      <section id="about" className="border-b border-line bg-white py-14 sm:py-16 lg:py-20">
+      <section id="about" className="border-b border-line bg-white site-section">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
           <FadeUp className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-5">
               <SectionBadge>About Us</SectionBadge>
-              <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-ink sm:text-[2.6rem]">
+              <h2 className="section-title mt-3">
                 Practical software for everyday hospitality.
               </h2>
             </div>
@@ -207,15 +207,15 @@ export default function CtaContactFooter({
       </section>
 
       {/* Full-Width Contact Workspace */}
-      <section id="contact" className="bg-white py-12 sm:py-16 lg:py-20">
+      <section id="contact" className="bg-white site-section">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10">
           <FadeUp className="lg:col-span-5">
             <SectionBadge>Contact</SectionBadge>
-            <h2 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[2.6rem]">
+            <h2 className="section-title mt-3">
               Book a live walkthrough
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
-              Send a message and our team will reach out to schedule your personalized demo.
+              Share your details to prepare an email to our team about a walkthrough.
             </p>
 
             <ContactDetails />
@@ -224,7 +224,7 @@ export default function CtaContactFooter({
           <FadeUp delay={0.06} className="mt-10 lg:col-span-7 lg:mt-0">
             <form
               onSubmit={handleSubmit}
-              className="glass-strong space-y-4 rounded-[28px] p-5 sm:p-8"
+              className="ui-surface space-y-4 p-5 sm:p-8"
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-ink-muted">
@@ -291,7 +291,7 @@ export default function CtaContactFooter({
                 type="submit"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-dark"
               >
-                Send Message
+                Open email draft
                 <ArrowRightIcon className="h-4 w-4" />
               </button>
 
@@ -303,7 +303,7 @@ export default function CtaContactFooter({
                   role="status"
                   className="rounded-xl bg-mint px-4 py-3 text-center text-sm font-medium text-teal"
                 >
-                  Request sent. We’ll contact you soon.
+                  Your email draft is ready. Please send it from your email app.
                 </motion.p>
               )}
             </form>

@@ -65,7 +65,7 @@ export default function Header({ currentPage, onNavigate }) {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden px-8 pt-4 lg:block xl:px-12">
         <div
-          className={`pointer-events-auto mx-auto grid h-[68px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-5 rounded-2xl border px-5 transition-all duration-300 xl:px-7 ${
+          className={`pointer-events-auto mx-auto grid h-[68px] max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-5 rounded-2xl border px-5 transition-all duration-300 xl:px-7 ${
             scrolled
               ? 'border-[#D9E6E4] bg-white/95 shadow-[0_12px_36px_-18px_rgba(15,45,48,0.28)] backdrop-blur-xl'
               : 'border-[#DCE9E7] bg-white/85 shadow-[0_8px_28px_-20px_rgba(15,45,48,0.25)] backdrop-blur-xl'
@@ -80,7 +80,7 @@ export default function Header({ currentPage, onNavigate }) {
             <SwostroWordmark className="h-9 xl:h-10" />
           </button>
 
-          <nav aria-label="Desktop navigation" className="flex items-center gap-1 rounded-xl bg-[#F1F6F5] p-1.5">
+          <nav aria-label="Desktop navigation" className="flex items-center gap-1">
             {DESKTOP_NAV.map((link) => {
               const active = link.href === '#pricing' && currentPage === 'pricing';
               return (
@@ -91,8 +91,8 @@ export default function Header({ currentPage, onNavigate }) {
                   aria-current={active ? 'page' : undefined}
                   className={`rounded-lg px-4 py-2 text-[13.5px] font-semibold transition-colors xl:px-5 ${
                     active
-                      ? 'bg-white text-teal shadow-sm'
-                      : 'text-[#42575C] hover:bg-white hover:text-teal'
+                      ? 'bg-mint-soft text-teal'
+                      : 'text-[#42575C] hover:bg-[#edf5f2] hover:text-teal'
                   }`}
                 >
                   {link.label}
@@ -105,7 +105,7 @@ export default function Header({ currentPage, onNavigate }) {
             <DemoContactLink
               className="whitespace-nowrap text-[13.5px] font-semibold text-ink-muted transition hover:text-teal"
             >
-              Live Demo
+              Book a Demo
             </DemoContactLink>
             <span aria-hidden="true" className="h-6 w-px bg-[#DCE7E5]" />
             <a href="https://app.swostro.com/signup"
@@ -234,7 +234,7 @@ export default function Header({ currentPage, onNavigate }) {
                 onClick={() => setOpen(false)}
                 className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-mint-deep bg-white px-6 text-sm font-semibold text-teal active:scale-[0.98]"
               >
-                Try Live Demo
+                Try Book a Demo
               </DemoContactLink>
             </motion.div>
           </motion.div>

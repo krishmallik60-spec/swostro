@@ -15,14 +15,14 @@ export default function PricingSection({ onComparePlans }) {
   return (
     <section
       id="pricing"
-      className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white py-14 sm:py-16 lg:py-20"
+      className="border-b border-line bg-gradient-to-b from-white via-[#F5FBFA] to-white site-section"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + VAT Toggle */}
         <FadeUp className="flex flex-col items-center justify-between gap-5 text-center md:flex-row md:items-end md:text-left">
           <div className="max-w-xl">
             <SectionBadge>Pricing</SectionBadge>
-            <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.25rem]">
+            <h2 className="section-title mt-3">
               Simple, transparent plans
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
@@ -65,9 +65,9 @@ export default function PricingSection({ onComparePlans }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.42, delay: idx * 0.05, ease: EASE_PREMIUM }}
-                className={`flex flex-col justify-between rounded-[24px] p-5 transition-all duration-200 hover:-translate-y-0.5 sm:p-6 lg:p-7 ${
+                className={`flex flex-col justify-between rounded-[20px] p-5 transition-all duration-200 hover:-translate-y-0.5 sm:p-6 lg:p-7 ${
                   isRec
-                    ? 'glass-teal text-white md:-my-2 md:py-8 lg:py-9'
+                    ? 'glass-teal text-white'
                     : 'border border-line bg-white text-ink shadow-xs hover:border-teal/35 hover:shadow-card'
                 }`}
               >

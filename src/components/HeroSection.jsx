@@ -9,7 +9,7 @@ export default function HeroSection({ onViewPricing }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#FFFFFF_0%,#F6FAFC_48%,#EAF6F5_100%)] pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-0 lg:pt-[84px]"
+      className="relative overflow-hidden border-b border-line bg-[linear-gradient(125deg,#FFFFFF_0%,#F6FAFC_48%,#EAF6F5_100%)] pb-12 pt-20 sm:pb-14 sm:pt-24 lg:pb-4 lg:pt-[84px]"
     >
       {/* Subtle matching right-side mint atmosphere behind the blended image */}
       <div
@@ -17,14 +17,18 @@ export default function HeroSection({ onViewPricing }) {
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] bg-[radial-gradient(ellipse_75%_80%_at_72%_46%,#E4F5F3_0%,rgba(231,247,246,0.45)_52%,transparent_80%)] lg:block"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:min-h-[600px] lg:grid-cols-12 lg:items-center lg:gap-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:min-h-[530px] lg:grid-cols-12 lg:items-center lg:gap-6 lg:px-8">
         {/* LEFT — Clean Editorial Copy */}
-        <div className="relative z-10 lg:-top-12 lg:col-span-5 lg:py-20">
+        <div className="relative z-10 lg:col-span-5 lg:py-10">
+          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-teal">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
+            Restaurant management · Nepal
+          </p>
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_PREMIUM }}
-            className="font-display text-[1.75rem] font-bold leading-[1.18] tracking-[-0.035em] text-ink sm:text-[2.125rem] lg:text-[2.65rem]"
+            className="max-w-[540px] font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.12] tracking-[-0.04em] text-ink"
           >
             Run your restaurant with quiet clarity.
           </motion.h1>
@@ -43,7 +47,7 @@ export default function HeroSection({ onViewPricing }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14, ease: EASE_PREMIUM }}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            className="mt-6 flex flex-wrap items-center gap-3"
           >
             <a href="https://app.swostro.com/signup"
               className="group inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(21,89,109,0.55)] transition hover:-translate-y-0.5 hover:bg-teal-dark"
@@ -62,7 +66,7 @@ export default function HeroSection({ onViewPricing }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.22, duration: 0.45 }}
-            className="mt-7 flex items-center gap-6 text-[13px] text-ink-muted"
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ink-muted"
           >
             <a
               href="#tutorials"

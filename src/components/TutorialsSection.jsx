@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TUTORIALS } from '../data/swostroData';
 import { ArrowRightIcon, PlayIcon } from './SwostroSvgs';
@@ -9,6 +9,13 @@ const THUMB_META = {
   orders: { image: '/images/burger.jpg', label: 'POS & Orders' },
   menu: { image: '/images/momo.jpg', label: 'Menu & Stock' },
   qr: { image: '/images/pizza.jpg', label: 'QR Ordering' },
+};
+
+const GUIDE_STEPS = {
+  dashboard: ['Add your restaurant and branch details.', 'Set up tables and staff roles.', 'Review your workspace before taking orders.'],
+  orders: ['Open POS & Orders and select a table.', 'Add dishes and send the ticket to the kitchen.', 'Review the order before closing the bill.'],
+  menu: ['Create menu categories and add dishes.', 'Set prices and link ingredients to recipes.', 'Review stock levels as orders are completed.'],
+  qr: ['Select a table and generate its QR stand.', 'Place the code where guests can scan it.', 'Follow incoming orders on the kitchen display.'],
 };
 
 function PhotoTutorialThumb({ variant, duration, compact = false }) {
@@ -44,14 +51,27 @@ function PhotoTutorialThumb({ variant, duration, compact = false }) {
 
 export default function TutorialsSection() {
   const [active, setActive] = useState(null);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setActive(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      triggerRef.current?.focus();
+    };
+  }, [active]);
 
   return (
-    <section id="tutorials" className="border-b border-line bg-white py-14 sm:py-16 lg:py-20">
+    <section id="tutorials" className="border-b border-line bg-white site-section">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <FadeUp className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <SectionBadge>Tutorials</SectionBadge>
-            <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.25rem]">
+            <h2 className="section-title mt-3">
               Product tutorials
             </h2>
             <p className="mt-1.5 text-sm text-ink-muted">
@@ -69,7 +89,10 @@ export default function TutorialsSection() {
             <motion.button
               key={tut.id}
               type="button"
-              onClick={() => setActive(tut)}
+              onClick={(event) => {
+                triggerRef.current = event.currentTarget;
+                setActive(tut);
+              }}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
@@ -88,7 +111,7 @@ export default function TutorialsSection() {
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal">
-                  Watch preview
+                  View guide
                   <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
@@ -105,7 +128,10 @@ export default function TutorialsSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActive(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={active.title}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -124,6 +150,7 @@ export default function TutorialsSection() {
                   </span>
                   <button
                     type="button"
+                    autoFocus
                     onClick={() => setActive(null)}
                     className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink hover:bg-mint"
                   >
@@ -132,6 +159,9 @@ export default function TutorialsSection() {
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold text-ink">{active.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{active.desc}</p>
+                <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink">
+                  {(GUIDE_STEPS[active.variant] || []).map((step) => <li key={step}>{step}</li>)}
+                </ol>
               </div>
             </motion.div>
           </motion.div>

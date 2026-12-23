@@ -234,20 +234,20 @@ export default function FeaturesSection() {
   };
 
   return (
-    <section id="features" className="border-b border-line bg-white py-14 sm:py-16 lg:py-20">
+    <section id="features" className="border-b border-line bg-white site-section">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <FadeUp className="mx-auto max-w-xl text-center">
           <SectionBadge>Features</SectionBadge>
-          <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.25rem]">
+          <h2 className="section-title mt-3">
             Everything your restaurant needs
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
-            Tap any feature to learn how it fits into your workflow.
+            Select a feature to explore how it fits into your workflow.
           </p>
         </FadeUp>
 
         {/* Compact, light-themed graphic cards — items-start so clicking expands only that card cleanly */}
-        <div className="mt-10 grid grid-cols-2 items-start gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-8 grid grid-cols-2 items-start gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
           {FEATURES.map((feat, idx) => {
             const isOpen = activeId === feat.id;
             return (
@@ -262,7 +262,7 @@ export default function FeaturesSection() {
                   opacity: { duration: 0.4, delay: (idx % 5) * 0.035 },
                   y: { duration: 0.4, delay: (idx % 5) * 0.035, ease: EASE_PREMIUM },
                 }}
-                className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
+                className={`overflow-hidden rounded-[18px] border transition-all duration-200 ${
                   isOpen
                     ? 'border-teal/45 bg-white shadow-[0_14px_30px_-16px_rgba(21,89,109,0.28)]'
                     : 'border-line bg-white hover:border-teal/30 hover:shadow-[0_10px_24px_-16px_rgba(21,89,109,0.2)]'
@@ -275,14 +275,14 @@ export default function FeaturesSection() {
                   className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal"
                 >
                   {/* Small Light-Theme Graphic Stage */}
-                  <div className="relative h-[78px] w-full overflow-hidden border-b border-line/70 bg-gradient-to-br from-[#F3FAF9] via-[#F9FCFB] to-[#EAF5F3] transition-colors group-hover:from-[#ECF7F5] group-hover:to-[#E3F2EF] sm:h-[88px]">
+                  <div className="relative h-[90px] w-full overflow-hidden border-b border-line/70 bg-gradient-to-br from-[#F3FAF9] via-[#F9FCFB] to-[#EAF5F3] transition-colors group-hover:from-[#ECF7F5] group-hover:to-[#E3F2EF] sm:h-[104px]">
                     <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
                       <FeatureGraphic id={feat.id} />
                     </div>
                   </div>
 
                   {/* Compact Title Row */}
-                  <div className="flex items-center justify-between gap-2 px-3.5 py-3 sm:px-4">
+                  <div className="flex min-h-[64px] items-center justify-between gap-2 px-3.5 py-3 sm:px-4">
                     <h3 className="font-display text-[0.84rem] font-bold leading-snug text-ink sm:text-[0.9rem]">
                       {feat.title}
                     </h3>
